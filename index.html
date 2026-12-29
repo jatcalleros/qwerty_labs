@@ -1,102 +1,26 @@
 <!DOCTYPE html>
 <html lang="es-MX"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 <title>QWERTY consultoría</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="favicon.ico">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Consultoría y diagnóstico de cuentas, Wi-Fi, expedientes, respaldos, red y correo para pequeñas y medianas empresas en Ciudad Juárez.">
-<!-- BORRADOR: quitar la siguiente línea al publicar el sitio definitivo -->
+<meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
-<style>
-:root{color-scheme:light;--ink:#141a26;--soft:#4b5363;--line:#d9dadb;--navy:#17305f;--pink:#d92f6c;--dark:#12151b}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{margin:0;font-weight:600;text-wrap:balance}h1,h2{line-height:1.08;letter-spacing:-.025em}
-h2{font-size:clamp(30px,3.8vw,44px)}h3{font-size:20px;line-height:1.3}p{margin:0;max-width:60ch}
-a{color:var(--navy)}ul,ol{list-style:none;margin:0;padding:0}button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
-.in{max-width:1240px;margin:auto;padding:clamp(56px,7vw,104px) max(5vw,16px)}
-.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px clamp(32px,7vw,104px);align-items:start}
-.lead{margin-top:18px;color:var(--soft)}
-.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:6px;background:var(--pink);color:#fff;font-weight:600;font-size:18px;text-decoration:none}.btn:hover{background:#b91f58}
-@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
-
-.hero{position:relative;background:var(--dark);color:#fff;display:flex;flex-direction:column;min-height:min(100svh,860px);overflow:hidden;isolation:isolate}
-#cv{position:absolute;inset:0;width:100%;height:100%;z-index:-2;touch-action:pan-y;cursor:pointer}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#12151b 20%,#12151bb0 38%,#12151b00 52%),linear-gradient(#12151b 4%,#12151b00 26%)}
-.top{width:100%;max-width:1240px;margin:0 auto;padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center}
-.brand{font-weight:700;font-size:23px;letter-spacing:.14em;margin-right:auto;color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
-.brand::before{content:"Q";display:grid;place-items:center;width:34px;height:34px;margin-right:12px;border-radius:7px;background:var(--pink);font-size:19px;letter-spacing:0;line-height:1}
-.top nav{display:flex;flex-wrap:wrap;gap:0 24px}.top nav a{color:#fff;font-size:16px;text-decoration:none;padding:9px 0;min-height:44px}.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
-.say{width:100%;max-width:1240px;margin:auto;padding:32px max(5vw,16px) 48px;pointer-events:none}.say>*{pointer-events:auto}
-h1{font-size:clamp(36px,4.3vw,56px);max-width:10em}
-.say p{margin:22px 0 32px;font-size:19px;color:#d3d8e2;max-width:34ch}
-.bar{background:#0b0d12;border-top:1px solid #2b303a}
-.bar>div{max-width:1240px;margin:auto;padding:16px max(5vw,16px);display:flex;gap:16px 36px;align-items:center;min-height:104px}
-#keys{display:flex;gap:6px;flex:none}
-#keys button{width:48px;height:48px;border:1px solid #434a57;border-radius:7px;background:#1d2129;color:#fff;font-weight:600;font-size:19px;padding:0;transition:background .25s,border-color .25s}
-#keys button:hover{border-color:#fff}#keys [aria-pressed=true]{background:var(--pink);border-color:var(--pink)}
-#cap b{display:block;font-weight:600;font-size:19px;line-height:1.35}#cap{color:#c5cbd7;font-size:16px;line-height:1.4;max-width:none}#cap b{color:#fff}
-.hint{margin-left:auto;flex:none;color:#aab1bf;font-size:15px;line-height:1.35}
-@media(max-width:1080px){.hint{display:none}}
-@media(max-width:860px){.hero{min-height:0}.top nav{order:3;width:100%;gap:0 20px}#cv{position:relative;inset:auto;order:3;height:min(88vw,460px);margin-top:12px;z-index:0;-webkit-mask:linear-gradient(#0000,#000 34%);mask:linear-gradient(#0000,#000 34%)}.hero::before{display:none}.bar{order:4;position:relative}.say{padding-block:20px 8px}.bar>div{flex-direction:column;align-items:flex-start;min-height:196px}h1{font-size:clamp(34px,8vw,52px);max-width:13em}}
-.nogl #cv,.nogl .hero::before,.nogl .hint{display:none}
-
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px;margin-top:44px}.steps li{border-top:2px solid var(--ink);padding-top:18px}.steps p{margin-top:6px;color:var(--soft);font-size:16px}
-@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
-
-#reviso{background:#ececea}
-.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 40px;margin-top:44px}.pts li{display:grid;gap:18px;align-content:start}.pts p{margin-top:6px;color:#434a58;font-size:16px}
-.key{position:relative;width:92px;height:92px;border-radius:12px;background:linear-gradient(#2a2f39,#1c2028);box-shadow:inset 0 0 0 7px #171a21,inset 0 -12px 0 #0e1015,0 8px 14px #14181f40;color:#fff}
-.key b{position:absolute;left:16px;top:11px;font-weight:600;font-size:21px;line-height:1.2}.key svg{position:absolute;right:15px;bottom:18px;width:38px;height:38px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.key .k{fill:#fff;stroke-width:1}
-@media(max-width:900px){.pts{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.pts{grid-template-columns:minmax(0,1fr);gap:26px}.pts li{grid-template-columns:72px minmax(0,1fr)}.key{width:72px;height:72px;box-shadow:inset 0 0 0 5px #171a21,inset 0 -9px 0 #0e1015}.key b{left:12px;top:8px;font-size:17px}.key svg{width:28px;height:28px;right:11px;bottom:13px}}
-
-#ley{background:var(--navy);color:#fff}#ley .lead,#ley small{color:#d5def0}
-.fine{margin-top:34px}.fine strong{display:block;font-weight:600;font-size:clamp(32px,4.2vw,50px);line-height:1.08;letter-spacing:-.025em}.fine p{margin-top:10px}#ley small{display:block;margin-top:14px;font-size:14px;line-height:1.5}
-.path{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 40px;border-top:1px solid #5a72a3;padding-top:28px}.path p{margin-top:4px;font-size:16px;color:#d5def0}
-@media(max-width:760px){.path{grid-template-columns:minmax(0,1fr)}}
-.quiz{background:#fff;color:var(--ink);border-radius:8px;padding:clamp(18px,3vw,36px)}.quiz h3{font-size:22px;margin-bottom:10px}
-.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}.q p{font-size:16px;line-height:1.4}.q div{display:flex;gap:6px}
-.q button{min-height:44px;padding:0 13px;border:1px solid #aeb3bd;border-radius:6px;background:#fff;color:var(--ink);font-weight:600;font-size:15px}.q button:hover{border-color:var(--ink)}.q [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.res{display:grid;gap:14px;padding-top:18px;border-top:2px solid var(--ink)}.gauge{display:flex;gap:4px}.gauge i{flex:1;height:6px;border-radius:3px;background:#dcdddf;transition:background .3s}
-.out{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:18px;border-radius:8px;background:#f1f1ef;transition:background .4s}.out>div:last-child{display:grid;gap:8px}.out b{font-weight:600;font-size:21px;line-height:1.3}.out p{font-size:16px}.out ul{list-style:disc;padding-left:20px;font-size:16px;line-height:1.45}.out ul:empty{display:none}
-.lamp{display:grid;gap:7px;padding:9px;border-radius:12px;background:var(--dark)}.lamp i{width:32px;height:32px;border-radius:50%;background:#343a46;transition:background .3s,box-shadow .3s}
-.red .lamp i:nth-child(1){background:#ff4141;box-shadow:0 0 18px 3px #ff414199}.amb .lamp i:nth-child(2){background:#ffc02e;box-shadow:0 0 18px 3px #ffc02e99}.grn .lamp i:nth-child(3){background:#2fd06f;box-shadow:0 0 18px 3px #2fd06f99}.red{background:#fde6e6}.amb{background:#fdf1d2}.grn{background:#dff5e7}
-.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}.act[hidden]{display:none}.act a,.act button{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:6px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;text-decoration:none}.act button{background:none;color:var(--ink)}
-@media(max-width:540px){.q{grid-template-columns:minmax(0,1fr)}}
-
-.stay{position:sticky;top:48px}@media(max-width:860px){.stay{position:static}}
-.paper{background:#fff;border:1px solid #c9cbcf;box-shadow:0 24px 48px #141a2624;padding:clamp(20px,3.4vw,44px)}
-.paper header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;align-items:baseline}.paper header b{font-weight:600;font-size:22px}.paper small{font-size:14px;color:var(--soft)}
-.sum{display:flex;gap:3px;margin:20px 0 10px}.sum span{padding:9px 12px;color:#fff;font-weight:600;font-size:15px;line-height:1.2;transition:flex-grow .5s;overflow:hidden;white-space:nowrap}.sum span[data-n="0"]{padding-inline:0;flex-basis:0!important}.u{background:#c2245c}.p{background:var(--navy)}.b{background:#e2e2df;color:var(--ink)!important}
-.f{display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 20px;padding:16px 0;border-top:1px solid var(--line)}.f i{font-style:normal;font-weight:600;color:#c2245c}.f.pr i{color:var(--navy)}.f.ok i{color:var(--soft)}.f p{font-size:16px}.f p+p{grid-column:2;color:var(--soft)}.f.done p:nth-of-type(1){text-decoration:line-through}
-.fix{justify-self:start;grid-column:2;min-height:44px;margin-top:6px;padding:0 14px;border:1px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);font-weight:600;font-size:15px}.fix:hover{background:#f1f1ef}.fix[aria-pressed=true]{background:var(--ink);color:#fff}
-@media(max-width:520px){.f{grid-template-columns:minmax(0,1fr)}.f p+p,.fix{grid-column:1}}
-
-#costo{background:#ececea}.cost{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin-top:44px}.cost>div{border-top:2px solid var(--ink);padding-top:18px}.cost p{margin-top:8px;color:#434a58;font-size:16px}
-.open{margin-top:56px;padding-top:36px;border-top:1px solid #bfc0bf}.open h3{font-size:clamp(24px,2.8vw,32px);line-height:1.15;letter-spacing:-.02em}.open .lead{color:#434a58}
-dl{margin:0}dl div{display:grid;grid-template-columns:180px minmax(0,1fr);gap:2px 20px;padding:11px 0;border-top:1px solid #cbccca}dl div:first-child{border:0;padding-top:0}dt{font-weight:600}dd{margin:0}
-@media(max-width:760px){.cost{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){dl div{grid-template-columns:minmax(0,1fr)}}
-
-.cert li{padding:13px 0;border-top:1px solid var(--line)}.cert li:first-child{border:0;padding-top:0}.cert b{display:block;font-weight:600;font-size:19px;line-height:1.35}.cert span{color:var(--soft);font-size:16px}
-.faq{margin-top:56px;border-top:2px solid var(--ink)}details{border-bottom:1px solid var(--line)}summary{list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:60px;padding:14px 0;font-weight:600;font-size:19px;line-height:1.3;cursor:pointer}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-weight:400;font-size:28px;line-height:1}details[open] summary::after{content:"−"}details p{padding:0 0 20px;color:var(--soft)}
-.soon{margin-top:40px;color:var(--soft);max-width:none}.soon b{font-weight:600;color:var(--ink)}
-
-footer{background:var(--dark);color:#fff}footer .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px clamp(32px,6vw,96px);align-items:end}footer .lead{color:#d3d8e2}footer a{color:#fff}.ways{margin-top:16px}.ways a{display:inline-flex;align-items:center;min-height:44px;margin-right:24px;font-weight:600;overflow-wrap:anywhere}
-.end{max-width:1240px;margin:auto;padding:18px max(5vw,16px) 26px;border-top:1px solid #2b303a;font-size:15px;color:#c5cbd7}
-@media(max-width:760px){footer .in{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head><body>
 <header class="hero" id="inicio">
 <div class="top"><a class="brand" href="#inicio" aria-label="QWERTY, inicio">WERTY</a><nav aria-label="Principal"><a href="#como">Cómo trabajamos</a><a href="#ley">La ley</a><a href="#reporte">Reporte</a><a href="#yo">Nosotros</a><a href="#contacto">Contacto</a></nav></div>
-<div class="say"><h1>Consultoría para proteger la información de tu negocio</h1><p>Te decimos qué está en riesgo, qué atender primero y qué puede esperar. Para pequeñas y medianas empresas de Ciudad Juárez.</p><a class="btn" href="https://wa.me/526566971848?text=Hola%20QWERTY%2C%20quiero%20agendar%20una%20llamada%20sobre%20mi%20negocio.">Agenda una llamada</a></div>
+<div class="say"><h1>Consultoría para proteger la información de tu negocio</h1><p>Te decimos qué está en riesgo, qué atender primero y qué puede esperar. Para pequeñas y medianas empresas de Ciudad Juárez.</p><a class="btn" rel="noopener noreferrer" href="https://wa.me/526566971848?text=Hola%20QWERTY%2C%20quiero%20agendar%20una%20llamada%20sobre%20mi%20negocio.">Agenda una llamada</a></div>
 <canvas id="cv" aria-hidden="true"></canvas>
 <div class="bar"><div><div id="keys" role="group" aria-label="Lo que revisamos"></div><p id="cap"><b>¿Quién tiene acceso?</b>Un exempleado puede conservar su cuenta sin que nadie lo note.</p><span class="hint">Escribe QWERTY en tu teclado</span></div></div>
 </header>
 
 <main>
+<section id="reviso"><div class="in"><h2>Seis letras, seis puntos que revisamos</h2><ul class="pts"><li><span class="key" aria-hidden="true"><b>Q</b><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="15" r="7"/><path d="M7 39c0-8 5.500-13 13-13 3 0 5.500.8 7.500 2.200"/><path class="k" d="M29 33h14v9H29z"/><path class="a" d="M32 32v-2.500a4 4 0 0 1 8 0V32"/></svg></span><div><h3>Quién tiene acceso</h3><p>Quién entra a qué, si comparten contraseñas y si alguien que ya se fue todavía puede entrar.</p></div></li><li><span class="key" aria-hidden="true"><b>W</b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 19a25 25 0 0 1 34 0M13 26a16 16 0 0 1 22 0M19 33a7.500 7.500 0 0 1 10 0"/><circle class="k" cx="24" cy="39" r="3"/></svg></span><div><h3>Wi-Fi</h3><p>Quién se conecta y si las visitas usan la misma red que tus computadoras.</p></div></li><li><span class="key" aria-hidden="true"><b>E</b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 38V11h13l4 5h19v22z"/><path class="a" d="M14 25h20M14 31h12"/></svg></span><div><h3>Expedientes</h3><p>Dónde guardas los datos de tus clientes y quién los puede ver.</p></div></li><li><span class="key" aria-hidden="true"><b>R</b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 35a8 8 0 0 1-1-16 12 12 0 0 1 23-2 9 9 0 0 1 1 18"/><path class="a" d="M24 41V25M18 31l6-6 6 6"/></svg></span><div><h3>Respaldos</h3><p>Si existen, dónde están y si de verdad se pueden recuperar.</p></div></li><li><span class="key" aria-hidden="true"><b>T</b><svg viewBox="0 0 48 48" aria-hidden="true"><path class="k" d="M24 28.700h17V38H24z"/><path d="M7 10h34v28H7zM7 19.300h34M7 28.700h34M24 10v9.300M15 19.300v9.400M33 19.300v9.400M24 28.700V38"/></svg></span><div><h3>Tráfico de tu red</h3><p>Qué entra y qué sale. Si tienes firewall, si está bien configurado; si no, si lo necesitas.</p></div></li><li><span class="key" aria-hidden="true"><b>Y</b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 12h36v26H6zM6.500 13 24 27l17.500-14"/><circle class="k" cx="41" cy="12" r="5"/></svg></span><div><h3>¿Y ese correo?</h3><p>Si está protegido con verificación en dos pasos y si tu equipo reconoce un mensaje falso.</p></div></li></ul></div></section>
+
 <section id="como"><div class="in"><h2>Primero entendemos tu negocio, después recomendamos</h2>
 <ol class="steps">
 <li><h3>Platicamos</h3><p>Nos cuentas cómo trabajan y qué te preocupa.</p></li>
@@ -105,35 +29,19 @@ footer{background:var(--dark);color:#fff}footer .in{display:grid;grid-template-c
 <li><h3>Te damos un plan</h3><p>Prioridades, opciones y costos, más una plática para tu equipo.</p></li>
 </ol></div></section>
 
-<section id="reviso"><div class="in"><h2>Seis letras, seis puntos que revisamos</h2><ul class="pts"><li><span class="key" aria-hidden="true"><b>Q</b><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="15" r="7"/><path d="M7 39c0-8 5.500-13 13-13 3 0 5.500.8 7.500 2.200"/><path class="k" d="M29 33h14v9H29z"/><path class="a" d="M32 32v-2.500a4 4 0 0 1 8 0V32"/></svg></span><div><h3>Quién tiene acceso</h3><p>Quién entra a qué, si comparten contraseñas y si alguien que ya se fue todavía puede entrar.</p></div></li><li><span class="key" aria-hidden="true"><b>W</b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 19a25 25 0 0 1 34 0M13 26a16 16 0 0 1 22 0M19 33a7.500 7.500 0 0 1 10 0"/><circle class="k" cx="24" cy="39" r="3"/></svg></span><div><h3>Wi-Fi</h3><p>Quién se conecta y si las visitas usan la misma red que tus computadoras.</p></div></li><li><span class="key" aria-hidden="true"><b>E</b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 38V11h13l4 5h19v22z"/><path class="a" d="M14 25h20M14 31h12"/></svg></span><div><h3>Expedientes</h3><p>Dónde guardas los datos de tus clientes y quién los puede ver.</p></div></li><li><span class="key" aria-hidden="true"><b>R</b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 35a8 8 0 0 1-1-16 12 12 0 0 1 23-2 9 9 0 0 1 1 18"/><path class="a" d="M24 41V25M18 31l6-6 6 6"/></svg></span><div><h3>Respaldos</h3><p>Si existen, dónde están y si de verdad se pueden recuperar.</p></div></li><li><span class="key" aria-hidden="true"><b>T</b><svg viewBox="0 0 48 48" aria-hidden="true"><path class="k" d="M24 28.700h17V38H24z"/><path d="M7 10h34v28H7zM7 19.300h34M7 28.700h34M24 10v9.300M15 19.300v9.400M33 19.300v9.400M24 28.700V38"/></svg></span><div><h3>Tráfico de tu red</h3><p>Qué entra y qué sale. Si tienes firewall, si está bien configurado; si no, si lo necesitas.</p></div></li><li><span class="key" aria-hidden="true"><b>Y</b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 12h36v26H6zM6.500 13 24 27l17.500-14"/><circle class="k" cx="41" cy="12" r="5"/></svg></span><div><h3>¿Y ese correo?</h3><p>Si está protegido con verificación en dos pasos y si tu equipo reconoce un mensaje falso.</p></div></li></ul></div></section>
-
 <section id="ley"><div class="in two">
 <div><h2>¿Cómo cumples con la ley de datos personales?</h2>
 <p class="lead">Si guardas nombres, teléfonos o expedientes de tus clientes, la Ley Federal de Protección de Datos Personales en Posesión de los Particulares también es para ti. La versión actual está vigente desde el 21 de marzo de 2025.</p>
 <div class="fine"><strong>$11,731 a $18.8 millones</strong><p>Rango de multa por omitir elementos obligatorios en el aviso de privacidad. Si hay una fuga y fue responsabilidad tuya, va de $23,462 a $37.5 millones. Con datos sensibles, como los de salud, puede aumentar.</p>
 <small>Artículos 58 a 60, con la UMA diaria de 2026 ($117.31). El monto depende de cada caso y toma en cuenta tu capacidad económica.</small></div></div>
 <div class="quiz"><h3>Revísalo en un minuto</h3><div id="qs"></div><div class="res" aria-live="polite"><div class="gauge" id="ga" aria-hidden="true"></div><div class="out" id="out"><div class="lamp" aria-hidden="true"><i></i><i></i><i></i></div><div><b id="rt">Contesta las cinco preguntas</b><p id="rp">Tus respuestas no se guardan ni se envían.</p><ul id="rl"></ul><div class="act" id="act" hidden><a href="#contacto">Quiero revisarlo</a><button type="button" id="again">Volver a empezar</button></div></div></div></div></div>
-<ol class="path"><li><h3>Alguien se queja</h3><p>Puede ser un cliente molesto o alguien que trabajó contigo.</p></li><li><h3>La autoridad pide pruebas</h3><p>La Secretaría Anticorrupción y Buen Gobierno puede solicitarte documentos.</p></li><li><h3>Puede haber sanción</h3><p>No basta con decir que cumples. Hay que poder demostrarlo.</p></li></ol>
+<div class="path"><h3>Te quedas con algo más que consejos</h3><ol><li><b>Tus reglas por escrito</b><p>Cortas, para que tu equipo sí las lea.</p></li><li><b>La lista de tus datos</b><p>Qué guardas, dónde está y quién entra.</p></li><li><b>Una persona encargada y capacitada</b><p>Sabe qué hacer y qué contestar.</p></li><li><b>La prueba de que sí funciona</b><p>Lo revisamos contigo y te queda por escrito.</p></li></ol><p class="marcos">Trabajamos con marcos de referencia reconocidos: CIS Controls, NIST CSF e ISO/IEC 27001. Tomamos solo lo que le sirve a un negocio de tu tamaño. Son una guía, no una certificación.</p></div>
 </div></section>
-<script>
-{const Q=[['¿Tu aviso de privacidad dice qué datos usas, para qué y cómo ejercer derechos sobre ellos?','actualizar el aviso de privacidad'],['¿Proteges esos datos contra pérdida, daño y acceso no autorizado?','las medidas de seguridad'],['¿Hay una persona encargada de atender solicitudes sobre datos personales?','nombrar a la persona encargada'],['¿Podrías responder una solicitud en 20 días hábiles?','un proceso para responder solicitudes'],['Si hay una fuga grave, ¿sabes cómo avisar de inmediato a los afectados?','un plan para avisar de una fuga']],A=[],qs=document.getElementById('qs'),ga=document.getElementById('ga'),rt=document.getElementById('rt'),rp=document.getElementById('rp');
-qs.innerHTML=Q.map((q,i)=>`<div class="q"><p id="q${i}">${q[0]}</p><div role="group" aria-labelledby="q${i}">${['Sí','No','No sé'].map((t,j)=>`<button type="button" data-i="${i}" data-j="${j}" aria-pressed="false">${t}</button>`).join('')}</div></div>`).join('');
-ga.innerHTML='<i></i>'.repeat(5);
-qs.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;A[i]=+b.dataset.j;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-[...ga.children].forEach((g,k)=>g.style.background=A[k]===undefined?'':A[k]?'#d92f6c':'#17305f');show()};
-const out=document.getElementById('out'),rl=document.getElementById('rl'),act=document.getElementById('act');
-const show=()=>{const done=Object.keys(A).length,no=Q.filter((_,k)=>A[k]===1),ns=Q.filter((_,k)=>A[k]===2),end=done===5,c=!end?'':no.length?'red':ns.length?'amb':'grn';
-out.className='out '+c;act.hidden=!end;
-rt.textContent=!done?'Contesta las cinco preguntas':!end?(5-done===1?'Falta 1 pregunta':'Faltan '+(5-done)+' preguntas'):{red:'Alto: tu negocio está en riesgo',amb:'Precaución: hay cosas sin confirmar',grn:'Buena señal: vas por buen camino'}[c];
-rp.textContent=!end?'Tus respuestas no se guardan ni se envían.':{red:'Respondiste que no a algo que la ley exige. Atiende primero:',amb:'Si no lo sabes, no puedes demostrarlo. Confirma:',grn:'Cumples con estos cinco puntos según tus respuestas. La ley pide más, y conviene comprobar que funcione en la práctica.'}[c];
-rl.innerHTML=end?[...no,...ns].map(q=>'<li>'+q[1][0].toUpperCase()+q[1].slice(1)+'</li>').join(''):''};
-document.getElementById('again').onclick=()=>{A.length=0;qs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));[...ga.children].forEach(g=>g.style.background='');show();qs.querySelector('button').focus()}}
-</script>
 
 <section id="reporte"><div class="in two">
 <div class="stay"><h2>Un reporte que puedes leer en cinco minutos</h2><p class="lead">Qué encontramos, qué hacer y cuánto trabajo implica. Lo urgente va primero.</p><p class="lead">Marca los pendientes como resueltos para ver cómo avanza.</p></div>
 <article class="paper"><header><b>Resumen del diagnóstico</b><small>Ejemplo ficticio: empresa de 35 empleados</small></header>
-<div class="sum"><span class="u" id="bu" data-n="2" style="flex:2">2 urgentes</span><span class="p" id="bp" data-n="1" style="flex:1">1 pronto</span><span class="b" id="bb" style="flex:1">1 bien</span></div>
+<div class="sum"><span class="u" id="bu">2 urgentes</span><span class="p" id="bp">1 pronto</span><span class="b" id="bb">1 bien</span></div>
 <div class="f"><i>Urgente</i><p>El único respaldo está en el mismo servidor que respalda.</p><p>Agregar una copia externa y probar que se recupera. Una tarde.</p><button class="fix" type="button" aria-pressed="false">Marcar resuelto</button></div>
 <div class="f"><i>Urgente</i><p>Dos exempleados todavía pueden entrar al correo.</p><p>Cerrar esas cuentas y cambiar las contraseñas compartidas. Una hora.</p><button class="fix" type="button" aria-pressed="false">Marcar resuelto</button></div>
 <div class="f pr"><i>Pronto</i><p>Las visitas usan la misma red Wi-Fi que las computadoras.</p><p>Crear una red de invitados. Treinta minutos.</p><button class="fix" type="button" aria-pressed="false">Marcar resuelto</button></div>
@@ -148,7 +56,7 @@ document.getElementById('again').onclick=()=>{A.length=0;qs.querySelectorAll('bu
 
 <section id="yo"><div class="in"><div class="two">
 <div><h2>Te atiende quien hace el trabajo</h2><p class="lead">Somos QWERTY, una consultoría de Ciudad Juárez. Venimos de llevar el programa ISO/IEC 27001 de una empresa de servicios con operaciones en México y España, y también de las redes, el soporte técnico y la docencia.</p><p class="lead">Si no podemos explicártelo con palabras sencillas, todavía no hemos terminado. Atendemos en español e inglés.</p></div>
-<ul class="cert"><li><b>ISO/IEC 27001 Lead Implementer</b><span>TRECCERT, gestión de seguridad de la información</span></li><li><b>CompTIA Security+</b><span>Fundamentos de seguridad</span></li><li><b>CCNA</b><span>Cisco, redes</span></li><li><b>LPIC-1</b><span>Linux Professional Institute, administración de Linux</span></li><li><b>Carrera en Ciberseguridad</b><span>UTCJ, 2024</span></li></ul></div>
+<ul class="cert"><li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 40 11v12c0 10-7 17-16 20C15 40 8 33 8 23V11zM17 24l5 5 10-11"/></svg><div><b>ISO/IEC 27001 Lead Implementer</b><span>TRECCERT, gestión de seguridad de la información</span></div></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 21h26v20H11zM16 21v-6a8 8 0 0 1 16 0v6M24 28v6"/></svg><div><b>CompTIA Security+</b><span>Fundamentos de seguridad</span></div></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 6h12v9H18zM5 33h12v9H5zM31 33h12v9H31zM24 15v9M11 33v-9h26v9"/></svg><div><b>CCNA</b><span>Cisco, redes</span></div></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 9h38v30H5zM12 18l7 6-7 6M23 31h12"/></svg><div><b>LPIC-1</b><span>Linux Professional Institute, administración de Linux</span></div></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 9 45 19 24 29 3 19zM12 24v10c7 6 17 6 24 0V24M45 19v11"/></svg><div><b>Carrera en Ciberseguridad</b><span>UTCJ, 2024</span></div></li></ul></div>
 <div class="faq">
 <details><summary>¿Van a ver información de mis clientes?</summary><p>Revisamos cómo se guarda, no su contenido. No nos llevamos copias ni te pedimos tus contraseñas.</p></details>
 <details><summary>¿Ustedes instalan los equipos?</summary><p>No, nuestro trabajo es asesorarte. El plan lo aplica tu área de sistemas o tu proveedor, y les explicamos qué se necesita y por qué.</p></details>
@@ -160,82 +68,10 @@ document.getElementById('again').onclick=()=>{A.length=0;qs.querySelectorAll('bu
 
 <footer id="contacto"><div class="in">
 <div><h2>¿Qué te preocupa de tu negocio?</h2><p class="lead">Cuéntanos a qué se dedican, cuántas personas son y qué quisieras resolver.</p></div>
-<!-- CONTACTO: comprar qwertysecuritylabs.com y probar el correo antes de publicar -->
-<div><a class="btn" href="https://wa.me/526566971848?text=Hola%20QWERTY%2C%20quiero%20agendar%20una%20llamada%20sobre%20mi%20negocio.">Agenda una llamada</a><p class="ways">Te contestamos por WhatsApp.<br><a href="tel:+526566971848">656 697 1848</a><a href="mailto:info@qwertysecuritylabs.com">info@qwertysecuritylabs.com</a></p></div></div>
+<div><a class="btn" rel="noopener noreferrer" href="https://wa.me/526566971848?text=Hola%20QWERTY%2C%20quiero%20agendar%20una%20llamada%20sobre%20mi%20negocio.">Agenda una llamada</a><p class="ways">Te contestamos por WhatsApp.<br><a href="tel:+526566971848">656 697 1848</a></p></div></div>
 <div class="end">QWERTY, consultoría para negocios. Ciudad Juárez, Chihuahua.</div></footer>
-<script>
-{const bu=document.getElementById('bu'),bp=document.getElementById('bp'),bb=document.getElementById('bb');
-const count=()=>{const F=[...document.querySelectorAll('.f')],n=c=>F.filter(f=>!f.classList.contains('done')&&(c==='u'?!f.matches('.pr,.ok'):f.matches('.pr'))).length,u=n('u'),p=n('p'),b=4-u-p;
-[[bu,u,u===1?'urgente':'urgentes'],[bp,p,'pronto'],[bb,b,'bien']].forEach(([e,k,w])=>{e.style.flexGrow=k;e.dataset.n=k;e.textContent=k?k+' '+w:''})};
-document.querySelectorAll('.fix').forEach(b=>b.onclick=()=>{const d=b.parentElement.classList.toggle('done');b.setAttribute('aria-pressed',d);b.textContent=d?'Resuelto':'Marcar resuelto';count()});
-}
-// hero keys: work with or without the 3D picture
-const TOP=[['Q','Cuentas','¿Quién tiene acceso?','Un exempleado puede conservar su cuenta sin que nadie lo note.'],['W','Wi-Fi','¿Quién usa tu Wi-Fi?','Vecinos, visitas y exempleados suelen conservar la contraseña.'],['E','Expedientes','¿Quién abre los expedientes?','Deben verlos solo quienes los necesitan, en papel o en la nube.'],['R','Respaldos','¿Ya probaste tus respaldos?','Uno que nunca se probó puede fallar justo el día que lo necesitas.'],['T','Tráfico de red','¿Qué entra a tu red?','Un firewall bien configurado separa lo permitido de lo sospechoso.'],['Y','Correo','¿Y si el correo es falso?','Un solo clic puede entregar la cuenta de todo el negocio.']];
-const hero={sel:0,auto:!matchMedia('(prefers-reduced-motion:reduce)').matches,seen:true,press:()=>{}};
-{const ks=document.getElementById('keys'),cap=document.getElementById('cap'),hd=document.getElementById('inicio');
-ks.innerHTML=TOP.map((t,i)=>`<button type="button" aria-label="${t[0]}: ${t[1]}" aria-pressed="${!i}">${t[0]}</button>`).join('');
-hero.go=(i,me)=>{if(me){hero.auto=false;cap.setAttribute('aria-live','polite')}hero.sel=i;[...ks.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));cap.innerHTML=`<b>${TOP[i][2]}</b>${TOP[i][3]}`;hero.press(TOP[i][0])};
-[...ks.children].forEach((b,i)=>b.onclick=()=>hero.go(i,true));
-const io=new IntersectionObserver(e=>hero.seen=e[0].isIntersecting);io.observe(hd);
-addEventListener('keydown',e=>{if(!hero.seen||e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.key.length!==1)return;const k=e.key.toUpperCase(),i=TOP.findIndex(t=>t[0]===k);if(i<0)hero.press(k);else hero.go(i,true)});
-setInterval(()=>{if(hero.auto&&hero.seen&&!document.hidden&&!hd.matches(':hover,:focus-within'))hero.go((hero.sel+1)%6)},4200)}
-</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-try{
-const T=THREE,cv=document.getElementById('cv'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,BG=0x12151b;
-const R=new T.WebGLRenderer({canvas:cv,antialias:true});R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
-const col=c=>new T.Color(c).convertSRGBToLinear(),S=new T.Scene();S.background=col(BG);S.fog=new T.Fog(col(BG),13,25);
-// studio softboxes, used only as reflections
-{const E=new T.Scene();E.background=new T.Color(.012,.014,.02);const sb=(w,h,x,y,z,k,c=0xffffff)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);E.add(m)};
-sb(10,2,3,5,-10,7,0xe6ecff);sb(2,8,-10,4,1,2,0xc9d8ff);sb(4,4,9,9,4,.5);const pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(E,.035).texture}
-const key=new T.DirectionalLight(0xeaf0ff,1.15);key.position.set(11,9,-6);key.target.position.set(6,0,2);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=4;key.shadow.normalBias=.02;Object.assign(key.shadow.camera,{left:-10,right:10,top:9,bottom:-9,near:1,far:32});S.add(key,key.target);
-S.add(new T.HemisphereLight(0x9fb2d8,0x05060a,.22));
-const cvs=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),t=new T.CanvasTexture(c);t.anisotropy=R.capabilities.getMaxAnisotropy();t.draw=()=>{f(x,w,h);t.needsUpdate=true};t.draw();return t};
-const grain=cvs(256,256,(g,w,h)=>{const d=g.createImageData(w,h);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=205+Math.random()*50;d.data[i+3]=255}g.putImageData(d,0,0)});
-// one sculpted keycap: rounded skirt, soft shoulder, dished top
-const N=8,L=10,ring=(a,b,r)=>{const p=[],C=[[1,1],[-1,1],[-1,-1],[1,-1]];C.forEach(([sx,sz],q)=>{for(let i=0;i<N;i++){const t=(q+i/(N-1))*Math.PI/2;p.push([sx*(a-r)+Math.cos(t)*r,sz*(b-r)+Math.sin(t)*r])}const u=p[p.length-1],c=C[(q+1)%4],t=(q+1)*Math.PI/2,v=[c[0]*(a-r)+Math.cos(t)*r,c[1]*(b-r)+Math.sin(t)*r];for(let i=1;i<=L;i++)p.push([u[0]+(v[0]-u[0])*i/(L+1),u[1]+(v[1]-u[1])*i/(L+1)])});return p};
-const memo={},cap=(w,space)=>memo[w+'|'+space]||(memo[w+'|'+space]=(()=>{const a=w/2-.035,b=.465,H=.56,ta=a-.115,tb=b-.12,V=[],U=[],I=[],n=(N+L)*4,rings=[];
-const lift=(x,z)=>space?.05*(1-(z/tb)**2)-.05:-.062*(1-Math.min(1,(x/ta)**2));
-[[0,0],[.35,.42],[.7,.84]].forEach(([y,k])=>rings.push([ring(a+(ta-a)*k,b+(tb-b)*k,.085+.05*k),y*H/.78,0]));
-for(let i=1;i<=5;i++){const t=i/5*Math.PI/2,k=1-Math.cos(t);rings.push([ring(ta+.018-k*.055,tb+.018-k*.055,.135),H*.9+Math.sin(t)*H*.1,i/5])}
-[.9,.8,.7,.6,.5,.4,.3,.2,.1,.001].forEach(k=>rings.push([ring((ta-.037)*k,(tb-.037)*k,.13*k),H,1]));
-rings.forEach(([p,y,d])=>p.forEach(([x,z])=>{V.push(x,y+lift(x,z)*d,z);U.push(x/w+.5,.5-z)}));
-for(let r=0;r<rings.length-1;r++)for(let i=0;i<n;i++){const j=(i+1)%n,p=r*n+i,q=r*n+j;I.push(p,p+n,q,q,p+n,q+n)}
-const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(V,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();return g})());
-const rows=[[['|',1],...[...'1234567890'].map(c=>[c,1]),["'",1],['¿',1],['Borrar',2]],[['Tab',1.5],...[...'QWERTYUIOP'].map(c=>[c,1]),['´',1],['+',1],['*',1.5]],[['Mayús',1.75],...[...'ASDFGHJKLÑ'].map(c=>[c,1]),['{',1],['Entrar',2.25]],[['Shift',2.25],...[...'ZXCVBNM,.-'].map(c=>[c,1]),['Shift',2.75]],[['Ctrl',1.25],['Fn',1.25],['Alt',1.25],[' ',6.25],['Alt',1.25],['Fn',1.25],['Menú',1.25],['Ctrl',1.25]]];
-const K={},all=[],tilt=[-.13,-.07,0,.07,.07],up=[.13,.05,0,.02,.02],base=col('#1a1d23'),hot=col('#cf1f5f'),texs=[];
-rows.forEach((row,z)=>{let x=0;row.forEach(([c,w])=>{const main=z===1&&'QWERTY'.includes(c),one=c.length===1;
-const tx=cvs(Math.round(256*w),256,(g,W,H)=>{g.fillStyle='#000';g.fillRect(0,0,W,H);g.fillStyle='#fff';g.textBaseline='middle';g.textAlign='center';g.font=(one?(main?'600 104px':'500 84px'):'500 40px')+' "Hanken Grotesk",system-ui,sans-serif';g.fillText(c,W/2,H/2+4)});tx.encoding=T.sRGBEncoding;texs.push(tx);
-const m=new T.MeshStandardMaterial({color:base.clone(),roughness:.5,metalness:0,envMapIntensity:.6,roughnessMap:grain,emissive:new T.Color(1,1,1),emissiveMap:tx,emissiveIntensity:main?1.25:.2});
-const o=new T.Mesh(cap(w,c===' '),m);o.castShadow=o.receiveShadow=true;o.position.set(x+w/2,up[z],z);o.rotation.x=tilt[z];S.add(o);const k={o,m,y:up[z],e:main?1.25:.2,p:0,d:0,h:0,main,x:x+w/2,z,c};all.push(k);if(one&&!K[c])K[c]=k;x+=w})});
-// aluminium case
-{const a=8,b=3.05,r=.42,s=new T.Shape();s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.quadraticCurveTo(a,-b,a,-b+r);s.lineTo(a,b-r);s.quadraticCurveTo(a,b,a-r,b);s.lineTo(-a+r,b);s.quadraticCurveTo(-a,b,-a,b-r);s.lineTo(-a,-b+r);s.quadraticCurveTo(-a,-b,-a+r,-b);
-const h=new T.Path();const ia=7.56,ib=2.56,q=.12;h.moveTo(-ia+q,-ib);h.lineTo(-ia,-ib+q);h.lineTo(-ia,ib-q);h.lineTo(-ia+q,ib);h.lineTo(ia-q,ib);h.lineTo(ia,ib-q);h.lineTo(ia,-ib+q);h.lineTo(ia-q,-ib);h.closePath();s.holes.push(h);
-const g=new T.ExtrudeGeometry(s,{depth:.62,bevelThickness:.05,bevelSize:.05,bevelSegments:4,curveSegments:16});g.rotateX(-Math.PI/2);const c=new T.Mesh(g,new T.MeshStandardMaterial({color:col('#23272f'),roughness:.42,metalness:.7,envMapIntensity:.6}));c.position.set(7.5,-.42,2);c.castShadow=c.receiveShadow=true;S.add(c);
-const plate=new T.Mesh(new T.PlaneGeometry(15.2,5.2),new T.MeshStandardMaterial({color:col('#0a0c10'),roughness:.8}));plate.rotation.x=-Math.PI/2;plate.position.set(7.5,-.06,2);plate.receiveShadow=true;S.add(plate);
-const desk=new T.Mesh(new T.PlaneGeometry(90,90),new T.MeshStandardMaterial({color:col('#12151b'),roughness:.85,envMapIntensity:.12}));desk.rotation.x=-Math.PI/2;desk.position.y=-.47;desk.receiveShadow=true;S.add(desk)}
-// light that escapes around the lit key
-const halo=new T.Mesh(new T.PlaneGeometry(2.9,2.9),new T.MeshBasicMaterial({map:cvs(256,256,(g,w,h)=>{const q=g.createRadialGradient(w/2,h/2,20,w/2,h/2,w/2);q.addColorStop(0,'#ff4d8c');q.addColorStop(.4,'#7a1740');q.addColorStop(1,'#000');g.fillStyle=q;g.fillRect(0,0,w,h)}),blending:T.AdditiveBlending,transparent:true,depthWrite:false,fog:false}));halo.rotation.x=-Math.PI/2;halo.position.y=-.03;S.add(halo);
-const lamp=new T.PointLight(0xff3d7f,2.6,3.6,2);lamp.position.y=.75;S.add(lamp);
-if(document.fonts)Promise.all([document.fonts.load('600 104px "Hanken Grotesk"'),document.fonts.load('500 84px "Hanken Grotesk"')]).then(()=>{texs.forEach(t=>t.draw());dirty=3}).catch(()=>{});
-let dirty=3,t=0,W=0,H=0,mx=0,my=0,cx=0,cy=0,lx=K.Q.x,lz=1,wide=true;
-hero.press=c=>{const k=K[c];if(k){k.h=1;k.t0=t}dirty=3};
-const cam=new T.PerspectiveCamera(26,1,.1,80),at=new T.Vector3();
-const size=()=>{W=cv.clientWidth;H=cv.clientHeight;wide=innerWidth>860;R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setSize(W,H,false);cam.aspect=W/H;if(wide)cam.setViewOffset(W,H,-W*.235,-H*.03,W,H);else cam.clearViewOffset();cam.updateProjectionMatrix();dirty=3};
-const ro=new ResizeObserver(size);ro.observe(cv);size();
-const ray=new T.Raycaster(),hit=e=>{const r=cv.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},cam);const h=ray.intersectObjects(all.map(k=>k.o))[0];return h&&all.find(k=>k.o===h.object)};
-const HD=document.getElementById('inicio');
-HD.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!still){const r=HD.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5}});
-HD.addEventListener('click',e=>{if(e.target.closest('a,button,.bar'))return;const k=hit(e);if(!k)return;const i=k.main?TOP.findIndex(q=>q[0]===k.c):-1;if(i<0){k.h=1;k.t0=t;dirty=3}else hero.go(i,true)});
-const clock=new T.Clock();let n=0;
-const frame=()=>{requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.05);if(!hero.seen||(still&&dirty<=0))return;t+=dt;const f=(s)=>still?1:1-Math.exp(-dt*s);
-cx+=(mx-cx)*f(3);cy+=(my-cy)*f(3);const on=K[TOP[hero.sel][0]];let mv=dirty>0;
-all.forEach(k=>{const g=k===on?1:0;k.p+=(g-k.p)*f(6);if(k.h){const q=(t-k.t0)/.26;k.d=still||q>=1?0:Math.sin(q*Math.PI);if(q>=1||still)k.h=0;mv=true}k.o.position.y=k.y-k.d*.17-k.p*.03;if(k.main){k.m.color.copy(base).lerp(hot,k.p);k.m.emissiveIntensity=k.e+k.p*1.6;k.m.envMapIntensity=.6-k.p*.38}});
-lx+=(on.x-lx)*f(9);lz=on.z;halo.position.x=lamp.position.x=lx;halo.position.z=lz;lamp.position.z=lz;
-const a=(wide?-.56:-.34)+cx*.12+(still?0:Math.sin(t*.22)*.035),p=(wide?.6:.72)-cy*.07,d=wide?Math.max(13.6,23/cam.aspect):Math.max(13,14/cam.aspect);at.set(wide?4.9:4.05,.2,wide?1.7:1.5);
-cam.position.set(at.x+Math.sin(a)*Math.cos(p)*d,at.y+Math.sin(p)*d,at.z+Math.cos(a)*Math.cos(p)*d);cam.lookAt(at);
-if(mv||!(n++%30))R.shadowMap.needsUpdate=true;R.render(S,cam);dirty--};frame();
-}catch(e){document.documentElement.classList.add('nogl')}
-</script>
+<canvas id="fly" aria-hidden="true"></canvas>
+<script src="lib/three.min.js"></script>
+<script src="app.js"></script>
+<script src="teclado.js"></script>
 </body></html>
