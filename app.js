@@ -67,6 +67,13 @@ const el = (tag, attrs = {}, ...children) => {
   io.observe(lamp);
 }
 
+// El lanzamiento termina solo: desde el 1 de abril de 2027 (hora de Juárez) se ven los precios normales
+if (Date.now() >= Date.parse('2027-04-01T00:00:00-06:00')) {
+  document.querySelectorAll('[data-oferta]').forEach(e => e.remove());
+  document.querySelectorAll('[data-normal]').forEach(e => { e.hidden = false; });
+  byId('lt').textContent = 'Precios del diagnóstico';
+}
+
 // Reporte de ejemplo
 {
   const rows = [...document.querySelectorAll('.f')];
@@ -127,8 +134,12 @@ const hero = { sel: 0, auto: !matchMedia('(prefers-reduced-motion:reduce)').matc
     hero.auto = !on;
     document.documentElement.classList.toggle('quiet', on);
     calm.textContent = on ? 'Reanudar movimiento' : 'Pausar movimiento';
+    calm.className = on ? 'play' : '';
   };
-  calm.addEventListener('click', () => setPause(!hero.paused));
+  calm.addEventListener('click', () => {
+    setPause(!hero.paused);
+    if (!hero.paused) hero.go((hero.sel + 1) % 6); // se nota de inmediato que volvió a moverse
+  });
   if (!hero.auto) { setPause(true); calm.hidden = true; }
   // solo mueve la tecla en pantalla: lo que se escribe no se guarda ni se envía
   addEventListener('keydown', e => {
@@ -137,6 +148,6 @@ const hero = { sel: 0, auto: !matchMedia('(prefers-reduced-motion:reduce)').matc
     if (i < 0) hero.press(k); else hero.go(i, true);
   });
   setInterval(() => {
-    if (hero.auto && hero.seen && !document.hidden && scrollY < 80 && !head.matches(':hover,:focus-within')) hero.go((hero.sel + 1) % 6);
-  }, 4200);
+    if (hero.auto && hero.seen && !document.hidden && !document.querySelector('#keys:hover, #cap:hover, #keys :focus-visible')) hero.go((hero.sel + 1) % 6);
+  }, 3200);
 }
