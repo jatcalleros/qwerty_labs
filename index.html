@@ -11,14 +11,15 @@
 <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
 </head><body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="hero" id="inicio">
-<div class="top"><a class="brand" href="#inicio" aria-label="QWERTY, inicio">WERTY</a><nav aria-label="Principal"><a href="#como">Cómo trabajamos</a><a href="#ley">La ley</a><a href="#reporte">Reporte</a><a href="#yo">Nosotros</a><a href="#contacto">Contacto</a></nav></div>
-<div class="say"><h1>Consultoría para proteger la información de tu negocio</h1><p>Te decimos qué está en riesgo, qué atender primero y qué puede esperar. Para pequeñas y medianas empresas de Ciudad Juárez.</p><a class="btn" rel="noopener noreferrer" href="https://wa.me/526566971848?text=Hola%20QWERTY%2C%20quiero%20agendar%20una%20llamada%20sobre%20mi%20negocio.">Agenda una llamada</a></div>
+<div class="top"><a class="brand" href="#inicio" aria-label="QWERTY, inicio"><i>Q</i>WERTY</a><nav aria-label="Principal"><a href="#como">Cómo trabajamos</a><a href="#ley">La ley</a><a href="#reporte">Reporte</a><a href="#yo">Nosotros</a><a href="#contacto">Contacto</a></nav></div>
+<div class="say"><h1>Consultoría para proteger la información de tu negocio</h1><p>Te decimos qué está en riesgo, qué atender primero y qué puede esperar. Para pequeñas y medianas empresas de Ciudad Juárez.</p><a class="btn" rel="noopener noreferrer" href="https://wa.me/526566971848?text=Hola%20QWERTY%2C%20quiero%20agendar%20una%20llamada%20sobre%20mi%20negocio.">Agenda una llamada<span class="sr"> por WhatsApp</span></a></div>
 <canvas id="cv" aria-hidden="true"></canvas>
-<div class="bar"><div><div id="keys" role="group" aria-label="Lo que revisamos"></div><p id="cap"><b>¿Quién tiene acceso?</b>Un exempleado puede conservar su cuenta sin que nadie lo note.</p><span class="hint">Escribe QWERTY en tu teclado</span></div></div>
+<div class="bar"><div><div id="keys" role="group" aria-label="Lo que revisamos"></div><p id="cap"><b>¿Quién tiene acceso?</b>Un exempleado puede conservar su cuenta sin que nadie lo note.</p><div class="side"><span class="hint">Escribe QWERTY en tu teclado</span><button type="button" id="calma">Pausar movimiento</button></div></div></div>
 </header>
 
-<main>
+<main id="contenido" tabindex="-1">
 <section id="reviso"><div class="in"><h2>Seis letras, seis puntos que revisamos</h2><ul class="pts"><li><span class="key" aria-hidden="true"><b>Q</b><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="15" r="7"/><path d="M7 39c0-8 5.500-13 13-13 3 0 5.500.8 7.500 2.200"/><path class="k" d="M29 33h14v9H29z"/><path class="a" d="M32 32v-2.500a4 4 0 0 1 8 0V32"/></svg></span><div><h3>Quién tiene acceso</h3><p>Quién entra a qué, si comparten contraseñas y si alguien que ya se fue todavía puede entrar.</p></div></li><li><span class="key" aria-hidden="true"><b>W</b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 19a25 25 0 0 1 34 0M13 26a16 16 0 0 1 22 0M19 33a7.500 7.500 0 0 1 10 0"/><circle class="k" cx="24" cy="39" r="3"/></svg></span><div><h3>Wi-Fi</h3><p>Quién se conecta y si las visitas usan la misma red que tus computadoras.</p></div></li><li><span class="key" aria-hidden="true"><b>E</b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 38V11h13l4 5h19v22z"/><path class="a" d="M14 25h20M14 31h12"/></svg></span><div><h3>Expedientes</h3><p>Dónde guardas los datos de tus clientes y quién los puede ver.</p></div></li><li><span class="key" aria-hidden="true"><b>R</b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 35a8 8 0 0 1-1-16 12 12 0 0 1 23-2 9 9 0 0 1 1 18"/><path class="a" d="M24 41V25M18 31l6-6 6 6"/></svg></span><div><h3>Respaldos</h3><p>Si existen, dónde están y si de verdad se pueden recuperar.</p></div></li><li><span class="key" aria-hidden="true"><b>T</b><svg viewBox="0 0 48 48" aria-hidden="true"><path class="k" d="M24 28.700h17V38H24z"/><path d="M7 10h34v28H7zM7 19.300h34M7 28.700h34M24 10v9.300M15 19.300v9.400M33 19.300v9.400M24 28.700V38"/></svg></span><div><h3>Tráfico de tu red</h3><p>Qué entra y qué sale. Si tienes firewall, si está bien configurado; si no, si lo necesitas.</p></div></li><li><span class="key" aria-hidden="true"><b>Y</b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 12h36v26H6zM6.500 13 24 27l17.500-14"/><circle class="k" cx="41" cy="12" r="5"/></svg></span><div><h3>¿Y ese correo?</h3><p>Si está protegido con verificación en dos pasos y si tu equipo reconoce un mensaje falso.</p></div></li></ul></div></section>
 
 <section id="como"><div class="in"><h2>Primero entendemos tu negocio, después recomendamos</h2>
@@ -41,10 +42,10 @@
 <section id="reporte"><div class="in two">
 <div class="stay"><h2>Un reporte que puedes leer en cinco minutos</h2><p class="lead">Qué encontramos, qué hacer y cuánto trabajo implica. Lo urgente va primero.</p><p class="lead">Marca los pendientes como resueltos para ver cómo avanza.</p></div>
 <article class="paper"><header><b>Resumen del diagnóstico</b><small>Ejemplo ficticio: empresa de 35 empleados</small></header>
-<div class="sum"><span class="u" id="bu">2 urgentes</span><span class="p" id="bp">1 pronto</span><span class="b" id="bb">1 bien</span></div>
-<div class="f"><i>Urgente</i><p>El único respaldo está en el mismo servidor que respalda.</p><p>Agregar una copia externa y probar que se recupera. Una tarde.</p><button class="fix" type="button" aria-pressed="false">Marcar resuelto</button></div>
-<div class="f"><i>Urgente</i><p>Dos exempleados todavía pueden entrar al correo.</p><p>Cerrar esas cuentas y cambiar las contraseñas compartidas. Una hora.</p><button class="fix" type="button" aria-pressed="false">Marcar resuelto</button></div>
-<div class="f pr"><i>Pronto</i><p>Las visitas usan la misma red Wi-Fi que las computadoras.</p><p>Crear una red de invitados. Treinta minutos.</p><button class="fix" type="button" aria-pressed="false">Marcar resuelto</button></div>
+<div class="sum" role="status"><span class="u" id="bu">2 urgentes</span><span class="p" id="bp">1 pronto</span><span class="b" id="bb">1 bien</span></div>
+<div class="f"><i>Urgente</i><p>El único respaldo está en el mismo servidor que respalda.</p><p>Agregar una copia externa y probar que se recupera. Una tarde.</p><button class="fix" type="button">Marcar resuelto</button></div>
+<div class="f"><i>Urgente</i><p>Dos exempleados todavía pueden entrar al correo.</p><p>Cerrar esas cuentas y cambiar las contraseñas compartidas. Una hora.</p><button class="fix" type="button">Marcar resuelto</button></div>
+<div class="f pr"><i>Pronto</i><p>Las visitas usan la misma red Wi-Fi que las computadoras.</p><p>Crear una red de invitados. Treinta minutos.</p><button class="fix" type="button">Marcar resuelto</button></div>
 <div class="f ok"><i>Bien</i><p>Las computadoras se actualizan solas y tienen antivirus activo.</p></div>
 </article></div></section>
 
@@ -68,7 +69,7 @@
 
 <footer id="contacto"><div class="in">
 <div><h2>¿Qué te preocupa de tu negocio?</h2><p class="lead">Cuéntanos a qué se dedican, cuántas personas son y qué quisieras resolver.</p></div>
-<div><a class="btn" rel="noopener noreferrer" href="https://wa.me/526566971848?text=Hola%20QWERTY%2C%20quiero%20agendar%20una%20llamada%20sobre%20mi%20negocio.">Agenda una llamada</a><p class="ways">Te contestamos por WhatsApp.<br><a href="tel:+526566971848">656 697 1848</a></p></div></div>
+<div><a class="btn" rel="noopener noreferrer" href="https://wa.me/526566971848?text=Hola%20QWERTY%2C%20quiero%20agendar%20una%20llamada%20sobre%20mi%20negocio.">Agenda una llamada<span class="sr"> por WhatsApp</span></a><p class="ways">Te contestamos por WhatsApp.<br><a href="tel:+526566971848">656 697 1848</a></p></div></div>
 <div class="end">QWERTY, consultoría para negocios. Ciudad Juárez, Chihuahua.</div></footer>
 <canvas id="fly" aria-hidden="true"></canvas>
 <script src="lib/three.min.js"></script>
