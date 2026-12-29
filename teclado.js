@@ -46,13 +46,13 @@ const ray=new T.Raycaster(),hit=e=>{const r=cv.getBoundingClientRect();ray.setFr
 const HD=document.getElementById('inicio');
 HD.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!still){const r=HD.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5}});
 HD.addEventListener('click',e=>{if(e.target.closest('a,button,.bar'))return;const k=hit(e);if(!k)return;const i=k.main?TOP.findIndex(q=>q[0]===k.c):-1;if(i<0){k.h=1;k.t0=t;dirty=3}else hero.go(i,true)});
-const clock=new T.Clock();let n=0;
+const clock=new T.Clock();let n=0,sway=0;
 const frame=()=>{requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.05);const f=(s)=>still?1:1-Math.exp(-dt*s);if(!hero.seen){fly(dt,f);return}if(still&&dirty<=0)return;t+=dt;
-cx+=(mx-cx)*f(3);cy+=(my-cy)*f(3);const on=K[TOP[hero.sel][0]];let mv=dirty>0;
+const calm=hero.paused;if(calm)t=Math.max(t,3.2);else sway+=dt;cx+=((calm?0:mx)-cx)*f(3);cy+=((calm?0:my)-cy)*f(3);const on=K[TOP[hero.sel][0]];let mv=dirty>0;
 all.forEach(k=>{const u=Math.min(1,Math.max(0,(t-k.s)/.85)),off=(1-u)**3;if(u<1)mv=true;else if(k.main&&!k.in){k.in=1;if(!still){k.h=1;k.t0=t}}
-const g=k===on&&u===1?1:0;k.p+=(g-k.p)*f(6);if(k.h){const q=(t-k.t0)/.26;k.d=still||q>=1?0:Math.sin(q*Math.PI);if(q>=1||still)k.h=0;mv=true}if(k.l!==k.l0){k.l0=k.l;mv=true}k.o.position.set(k.x+off*k.i[0],k.y+k.l-k.d*.17-k.p*.03+off*k.i[1],k.z+off*k.i[2]);k.o.rotation.set(tilt[k.z]+off*k.i[3],off*k.i[4],off*k.i[5]);const vis=k.q<.004;if(k.o.visible!==vis){k.o.visible=vis;mv=true}if(k.main){k.m.color.copy(base).lerp(hot,k.p);k.m.emissiveIntensity=k.e+k.p*1.6;k.m.envMapIntensity=.6-k.p*.38}});
+const g=k===on&&u===1?1:0;k.p+=(g-k.p)*f(6);if(k.h){const q=(t-k.t0)/.26;k.d=still||calm||q>=1?0:Math.sin(q*Math.PI);if(q>=1||still)k.h=0;mv=true}if(k.l!==k.l0){k.l0=k.l;mv=true}k.o.position.set(k.x+off*k.i[0],k.y+k.l-k.d*.17-k.p*.03+off*k.i[1],k.z+off*k.i[2]);k.o.rotation.set(tilt[k.z]+off*k.i[3],off*k.i[4],off*k.i[5]);const vis=k.q<.004;if(k.o.visible!==vis){k.o.visible=vis;mv=true}if(k.main){k.m.color.copy(base).lerp(hot,k.p);k.m.emissiveIntensity=k.e+k.p*1.6;k.m.envMapIntensity=.6-k.p*.38}});
 const lit=still?1:Math.min(1,Math.max(0,(t-2.1)/.6));halo.material.opacity=lit*(1-.72*on.q);lamp.intensity=2.6*lit*(1-.8*on.q);lx+=(on.x-lx)*f(9);lz=on.z;halo.position.x=lamp.position.x=lx;halo.position.z=lz;lamp.position.z=lz;
-const a=(wide?-.56:-.34)+cx*.12+(still?0:Math.sin(t*.22)*.035),p=(wide?.6:.72)-cy*.07,d=(wide?Math.max(13.6,23/cam.aspect):Math.max(13,14/cam.aspect))*(still?1:1+.16*(1-Math.min(1,t/2.4))**3);at.set(wide?4.9:4.05,.2,wide?1.7:1.5);
+const a=(wide?-.56:-.34)+cx*.12+(still?0:Math.sin(sway*.22)*.035),p=(wide?.6:.72)-cy*.07,d=(wide?Math.max(13.6,23/cam.aspect):Math.max(13,14/cam.aspect))*(still?1:1+.16*(1-Math.min(1,t/2.4))**3);at.set(wide?4.9:4.05,.2,wide?1.7:1.5);
 cam.position.set(at.x+Math.sin(a)*Math.cos(p)*d,at.y+Math.sin(p)*d,at.z+Math.cos(a)*Math.cos(p)*d);cam.lookAt(at);
 if(mv||!(n++%30))R.shadowMap.needsUpdate=true;R.render(S,cam);dirty--;fly(dt,f)};
 let fly=()=>{};
@@ -76,7 +76,7 @@ const v=new T.Vector3(),d=new T.Vector3(),fwd=new T.Vector3(0,0,-1),q0=new T.Qua
 fly=(dt,f)=>{if(scrollY>FH)return;const vh=innerHeight,cr=cv.getBoundingClientRect(),top=cr.top+scrollY;let any=busy>0;cam.updateMatrixWorld();inv.copy(cam.matrixWorld).invert();cam.getWorldQuaternion(q1).invert();
 F.forEach((o,i)=>{const k=o.k;v.set(k.x,k.y+k.l+.28,k.z);d.copy(v).applyMatrix4(inv);const depth=-d.z,unit=cr.height/(2*Math.tan(cam.fov*Math.PI/360)*depth);d.normalize();qr.setFromUnitVectors(d,fwd);v.project(cam);
 const x0=cr.left+(v.x+1)/2*cr.width,y0=top+(1-v.y)/2*cr.height,a=Math.max(60,Math.min(o.sy-vh*.84,y0-vh*.15))+i*16,was=o.q;if(t>2.6){if(scrollY>a)o.to=1;else if(scrollY<a-40)o.to=0}
-const up=t>2.6?Math.min(1,Math.max(0,(scrollY-a+260)/260))**2*.55:0;k.l+=(up-k.l)*f(8);if(Math.abs(up-k.l)<.001)k.l=up;o.u=Math.min(1,Math.max(0,o.u+(o.to?1:-1)*dt/(.95+i%3*.13)));o.q=o.u;k.q=o.q;if(was<.97&&o.q>=.97)o.pulse=1;o.pulse*=Math.exp(-dt*2.2);if(o.pulse<.01)o.pulse=0;o.hv+=((o.over&&o.q>.97?1:0)-o.hv)*f(10);if(o.hv<.004&&!o.over)o.hv=0;
+const up=t>2.6?Math.min(1,Math.max(0,(scrollY-a+260)/260))**2*.55:0;k.l+=(up-k.l)*f(8);if(Math.abs(up-k.l)<.001)k.l=up;o.u=Math.min(1,Math.max(0,o.u+(o.to?1:-1)*(hero.paused?1:dt/(.95+i%3*.13))));o.q=o.u;k.q=o.q;if(was<.97&&o.q>=.97)o.pulse=hero.paused?0:1;o.pulse*=Math.exp(-dt*2.2);if(o.pulse<.01)o.pulse=0;o.hv+=((o.over&&o.q>.97?1:0)-o.hv)*f(10);if(o.hv<.004&&!o.over)o.hv=0;
 if(was!==o.q||o.pulse||o.hv)any=true;o.g.visible=o.q>=.004;if(!o.g.visible)return;
 const e=ease(o.q),arc=Math.sin(o.q*Math.PI),ex=ease(Math.min(1,o.q*1.25)),z=Math.round(e*14);if(z!==o.z){o.z=z;o.tx.draw();any=true}
 o.g.position.set(mix(x0,o.sx,ex)+arc*FW*.05*(i%2?1:-.4),-(mix(y0,o.sy,e)-arc*vh*.07)-o.hv*3,arc*500+i*20);o.g.scale.setScalar(mix(unit,o.sw,e)*(1+arc*.45)*(1-o.hv*.05));

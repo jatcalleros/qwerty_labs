@@ -80,12 +80,17 @@ const el = (tag, attrs = {}, ...children) => {
       e.textContent = n ? `${n} ${word}` : '';
     });
   };
-  document.querySelectorAll('.fix').forEach(b => b.addEventListener('click', () => {
-    const done = b.parentElement.classList.toggle('done');
-    b.setAttribute('aria-pressed', done);
-    b.textContent = done ? 'Resuelto' : 'Marcar resuelto';
+  document.querySelectorAll('.fix').forEach((b, i) => {
+    // cada botón dice en voz alta a qué hallazgo corresponde
+    const text = b.parentElement.querySelector('p');
+    text.id = 'hallazgo' + i;
+    b.setAttribute('aria-describedby', text.id);
+    b.addEventListener('click', () => {
+      const done = b.parentElement.classList.toggle('done');
+    b.textContent = done ? 'Resuelto (deshacer)' : 'Marcar resuelto';
     count();
-  }));
+    });
+  });
   count();
 }
 
@@ -98,7 +103,7 @@ const TOP = [
   ['T', 'Tráfico de red', '¿Qué entra a tu red?', 'Un firewall bien configurado separa lo permitido de lo sospechoso.'],
   ['Y', 'Correo', '¿Y si el correo es falso?', 'Un solo clic puede entregar la cuenta de todo el negocio.']
 ];
-const hero = { sel: 0, auto: !matchMedia('(prefers-reduced-motion:reduce)').matches, seen: true, press() {} };
+const hero = { sel: 0, auto: !matchMedia('(prefers-reduced-motion:reduce)').matches, seen: true, paused: false, press() {} };
 {
   const keys = byId('keys'), cap = byId('cap'), head = byId('inicio');
   hero.go = (i, byUser) => {
@@ -115,9 +120,19 @@ const hero = { sel: 0, auto: !matchMedia('(prefers-reduced-motion:reduce)').matc
   });
   const io = new IntersectionObserver(e => { hero.seen = e[0].isIntersecting; });
   io.observe(head);
+  // un solo botón detiene todo el movimiento y los atajos de teclado
+  const calm = byId('calma');
+  const setPause = on => {
+    hero.paused = on;
+    hero.auto = !on;
+    document.documentElement.classList.toggle('quiet', on);
+    calm.textContent = on ? 'Reanudar movimiento' : 'Pausar movimiento';
+  };
+  calm.addEventListener('click', () => setPause(!hero.paused));
+  if (!hero.auto) { setPause(true); calm.hidden = true; }
   // solo mueve la tecla en pantalla: lo que se escribe no se guarda ni se envía
   addEventListener('keydown', e => {
-    if (!hero.seen || e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.key.length !== 1) return;
+    if (!hero.seen || hero.paused || e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.key.length !== 1) return;
     const k = e.key.toUpperCase(), i = TOP.findIndex(t => t[0] === k);
     if (i < 0) hero.press(k); else hero.go(i, true);
   });
